@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            margin: 0;
+            padding: 0;
+            /* This ensures the background covers the full screen and stays fixed */
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), 
+                        url('/images/background.png') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body id="bodyBg">
+
+    <div class="glass-card w-full max-w-md rounded-3xl p-8 md:p-10 mx-4 text-white text-center fade-in">
+        
+        <div class="relative mb-10">
+            <input 
+                type="text" id="cityInput" placeholder="Enter city name..." 
+                class="w-full bg-white/20 border border-white/30 rounded-2xl py-4 px-6 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 transition-all"
+            >
+            <button onclick="getWeather()" class="absolute right-2 top-2 bottom-2 px-6 bg-white text-blue-600 font-bold rounded-xl hover:bg-blue-50 transition-all active:scale-95 shadow-lg">
+                GO
+            </button>
+        </div>
+
+        <div id="weatherContent" class="space-y-4">
+            <h2 id="cityName" class="text-3xl font-light tracking-wide uppercase">Weather Tracker</h2>
+            
+            <div class="flex flex-col items-center">
+                <div id="tempDisplay" class="text-8xl md:text-9xl font-bold tracking-tighter my-2">--°</div>
+                <div class="h-1 w-16 bg-white/30 rounded-full mb-4"></div>
+                <p id="description" class="text-lg font-medium opacity-80 uppercase tracking-[0.3em]">Global Temperature</p>
+            </div>
+        </div>
+
+        <div id="errorMessage" class="hidden mt-6 p-4 bg-red-500/40 backdrop-blur-md border border-red-500/50 rounded-2xl text-sm">
+            City not found. Please try again.
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
